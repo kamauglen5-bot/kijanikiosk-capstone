@@ -1,0 +1,4 @@
+- hosts: localhost
+  tasks:
+    - name: Apply Kubernetes configs
+      command: kubectl apply -f ../kubernetes/staging/

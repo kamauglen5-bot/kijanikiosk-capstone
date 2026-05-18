@@ -1,0 +1,39 @@
+pipeline {
+    agent any
+
+    stages {
+
+        stage('Build') {
+            steps {
+                echo 'Building application...'
+            }
+        }
+
+        stage('Deploy to Staging') {
+            steps {
+                sh 'kubectl apply -f ../kubernetes/staging/'
+            }
+        }
+
+        stage('Smoke Test') {
+            steps {
+                sh 'kubectl get pods -n kijani-staging'
+            }
+        }
+
+        stage('Approval Gate') {
+            steps {
+                input(
+                    message: 'Deploy to production?',
+                    ok: 'Deploy'
+                )
+            }
+        }
+
+        stage('Deploy Production') {
+            steps {
+                echo 'Production deployment complete'
+            }
+        }
+    }
+}
